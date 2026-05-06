@@ -149,3 +149,16 @@ delete-student:
 delete-students-less-18:
 	$(EVAL) "db.$(COLLECTION).deleteMany({ age: { \$$lt: 18 } });"
 
+get-limit-5:
+	$(EVAL) "db.$(COLLECTION).find().limit(5);"
+
+get-limit-5-skip-1:
+	$(EVAL) "db.$(COLLECTION).find().limit(5).skip(1);"
+
+get-limit-5-sorted:
+	# age asc
+	$(EVAL) "db.$(COLLECTION).find().limit(5).sort({ age: 1 });"
+
+forEach:
+	$(EVAL) "db.$(COLLECTION).find().forEach((student)=>print(student._id));"
+
