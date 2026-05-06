@@ -116,5 +116,27 @@ get-students-in-math:
 	$(EVAL) "db.$(COLLECTION).find({ courses: { \$$in: ['Math'] } }, { courses: 1 });"
 
 get-students-not-in-math:
-	# Get all students that study math
+	# Get all students that don't study math
 	$(EVAL) "db.$(COLLECTION).find({ courses: { \$$nin: ['Math'] } }, { courses: 1 });"
+
+update-student:
+	$(EVAL) "db.$(COLLECTION).updateOne({ _id: ObjectId('69fae0330dc36262fd44ba90') }, { \$$set: { grade: 'B' } });"
+
+update-student-delete-grade:
+	$(EVAL) "db.$(COLLECTION).updateOne({ _id: ObjectId('69fae0330dc36262fd44ba90') }, { \$$unset: { gpa: 1 } });"
+
+update-student-inc-age:
+	# inc age for 3
+	$(EVAL) "db.$(COLLECTION).updateOne({ _id: ObjectId('69fae0330dc36262fd44ba90') }, { \$$inc: { age: 3 } });"
+
+update-student-remove-course:
+	# remove one of its courses from the array
+	$(EVAL) "db.$(COLLECTION).updateOne({ _id: ObjectId('69fae0330dc36262fd44ba90') }, { \$$pull: { courses: 'Art' } });"
+
+update-student-add-course:
+	# remove one of its courses from the array
+	$(EVAL) "db.$(COLLECTION).updateOne({ _id: ObjectId('69fae0330dc36262fd44ba90') }, { \$$push: { courses: 'CS' } });"
+
+get-student:
+	$(EVAL) "db.$(COLLECTION).findOne({ _id: ObjectId('69fae0330dc36262fd44ba90') }, { grade: 1, gpa: 1, age: 1, courses: 1 });"
+
