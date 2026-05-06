@@ -162,3 +162,9 @@ get-limit-5-sorted:
 forEach:
 	$(EVAL) "db.$(COLLECTION).find().forEach((student)=>print(student._id));"
 
+# nested objects are considered embedded
+create-collection-with-validation:
+	$(DB_CONNECT) < schema-validation.js
+
+add-invalid-doc:
+	$(EVAL) 'db.students_with_validation.insertOne({ name: 123 });'
