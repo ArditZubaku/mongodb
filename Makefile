@@ -93,3 +93,28 @@ get-male-students-specific-fields:
 
 get-male-students-exclude-fields:
 	$(EVAL) "db.$(COLLECTION).find({ gender: 'male' }, { _id: 1, name: 0, email: 0, age: 0 });"
+
+# NOTE: \$ is added to make it work with the Makefile, the Mongo command is just $eq
+get-students-age-18:
+	$(EVAL) "db.$(COLLECTION).find({ age: {\$$eq: 18 } });"
+
+get-students-age-18-count:
+	$(EVAL) "db.$(COLLECTION).find({ age: {\$$eq: 18 } }).count();"
+
+get-students-age-not-18:
+	$(EVAL) "db.$(COLLECTION).find({ age: {\$$ne: 18 } });"
+
+get-students-age-18-plus:
+	$(EVAL) "db.$(COLLECTION).find({ age: {\$$gt: 18 } });"
+
+get-students-math:
+	# Get all students that study math
+	$(EVAL) "db.$(COLLECTION).find({ courses: { \$$all: ['Math'] } }, { courses: 1 });"
+
+get-students-in-math:
+	# Get all students that study math
+	$(EVAL) "db.$(COLLECTION).find({ courses: { \$$in: ['Math'] } }, { courses: 1 });"
+
+get-students-not-in-math:
+	# Get all students that study math
+	$(EVAL) "db.$(COLLECTION).find({ courses: { \$$nin: ['Math'] } }, { courses: 1 });"
