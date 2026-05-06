@@ -74,7 +74,7 @@ add-doc-to-collection:
 add-many-docs-to-collection:
 	$(DB_CONNECT) < students.js
 
-collection-count:
+collections-count:
 	$(EVAL) 'db.$(COLLECTION).countDocuments();'
 
 get-all:
@@ -106,6 +106,9 @@ get-students-age-not-18:
 
 get-students-age-18-plus:
 	$(EVAL) "db.$(COLLECTION).find({ age: {\$$gt: 18 } });"
+
+get-students-age-less-18:
+	$(EVAL) "db.$(COLLECTION).find({ age: {\$$lt: 18 } });"
 
 get-students-math:
 	# Get all students that study math
@@ -139,4 +142,10 @@ update-student-add-course:
 
 get-student:
 	$(EVAL) "db.$(COLLECTION).findOne({ _id: ObjectId('69fae0330dc36262fd44ba90') }, { grade: 1, gpa: 1, age: 1, courses: 1 });"
+
+delete-student:
+	$(EVAL) "db.$(COLLECTION).deleteOne({ _id: ObjectId('69fae0330dc36262fd44ba90') });"
+
+delete-students-less-18:
+	$(EVAL) "db.$(COLLECTION).deleteMany({ age: { \$$lt: 18 } });"
 
