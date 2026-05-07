@@ -12,6 +12,12 @@ up:
 up-d:
 	docker compose up --build -d
 
+down:
+	docker compose down
+
+down-v:
+	docker compose down -v
+
 container-exec:
 	docker exec -it mongodb bash
 
@@ -179,4 +185,12 @@ create-index:
 	$(EVAL) "db.$(COLLECTION).createIndex({ firstName: 1 });"
 
 drop-index:
-	$(EVAL) "db.$(COLLECTION).dropIndex({ firstName: 1 });"
+	$(EVAL) "db.$(COLLECTION).createIndex({ firstName: 1 });"
+
+dump:
+	# this dumps the data into /dump/database
+	$(DOCKER_EXEC) bash -c "cd /data/db && mongodump -u rootuser -p rootpass --out /dump/$(DB);"
+
+restore:
+	$(DOCKER_EXEC) bash -c "mongorestore /dump/$(DB) -u rootuser -p rootpass;"
+
