@@ -168,3 +168,15 @@ create-collection-with-validation:
 
 add-invalid-doc:
 	$(EVAL) 'db.students_with_validation.insertOne({ name: 123 });'
+
+analyse-query:
+	$(EVAL) "db.$(COLLECTION).find().explain('executionStats');"
+
+get-indexes:
+	$(EVAL) "db.$(COLLECTION).getIndexes();"
+
+create-index:
+	$(EVAL) "db.$(COLLECTION).createIndex({ firstName: 1 });"
+
+drop-index:
+	$(EVAL) "db.$(COLLECTION).dropIndex({ firstName: 1 });"
