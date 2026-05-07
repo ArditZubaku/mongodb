@@ -1,5 +1,6 @@
 DOCKER_EXEC := docker compose exec -T mongodb
 DB_CONNECT  := $(DOCKER_EXEC) mongosh "mongodb://localhost:27017" -u rootuser -p rootpass
+DB_CONNECT_ATLAS := $(DOCKER_EXEC) mongosh "mongodb+srv://test-cluster.f5g7tym.mongodb.net/arditDB" --apiVersion 1 --username zubakuardit_db_user --password tcB1qecwjW3ulYpf
 EVAL := $(DB_CONNECT) --eval
 # hello is a built‑in function (db.hello()), introduced as part of the MongoDB server handshake and command API (replacing isMaster).
 # COLLECTION := hello
@@ -13,7 +14,7 @@ up-d:
 	docker compose up --build -d
 
 down:
-	docker compose down
+	docker compose down --remove-orphans
 
 down-v:
 	docker compose down -v
@@ -27,6 +28,9 @@ container-exec:
 # MongoDB exposes database operations as JS objects and functions
 db-connect:
 	$(DOCKER_EXEC) mongosh mongodb://localhost:27017 -u rootuser -p rootpass
+
+atlas-connect:
+	$(DOCKER_EXEC) mongosh "mongodb+srv://test-cluster.f5g7tym.mongodb.net/" --apiVersion 1 --username zubakuardit_db_user --password tcB1qecwjW3ulYpf
 
 show-dbs:
 	 $(DB_CONNECT) --eval "show dbs;"
@@ -79,6 +83,9 @@ add-doc-to-collection:
 
 add-many-docs-to-collection:
 	$(DB_CONNECT) < students.js
+
+add-many-docs-to-collection-atlas:
+	$(DB_CONNECT_ATLAS) < students.js
 
 collections-count:
 	$(EVAL) 'db.$(COLLECTION).countDocuments();'
